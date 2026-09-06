@@ -177,8 +177,14 @@
   .about-tag svg { width: 13px; height: 13px; stroke: var(--accent); stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
   .project-thumb-icon { width: 64px; height: 64px; border-radius: 16px; background: rgba(255,255,255,0.6); backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; }
   .project-thumb-icon svg { width: 30px; height: 30px; stroke: var(--accent); stroke-width: 1.8; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .brand-image-card { position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; padding: 18px; background: #fff; }
+  .brand-image-card > img { width: 100%; height: 100%; object-fit: contain; display: block; }
   .maxlead-brand-card { position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; background: #f3f3f1; }
   .maxlead-brand-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .coolmax-brand-card { position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #dff7f1, #b9e5dc); color: #0d6159; font-family: 'Outfit', sans-serif; font-size: 1.45rem; font-weight: 800; letter-spacing: -0.5px; }
+  .coolmax-brand-card::before { content: ''; position: absolute; width: 190px; height: 190px; border: 1px solid rgba(13,97,89,0.2); border-radius: 50%; }
+  .coolmax-brand-card span { position: relative; padding: 12px 20px; border: 1px solid rgba(13,97,89,0.24); border-radius: 14px; background: rgba(255,255,255,0.5); }
+  .brand-image-card .project-thumb-icon, .maxlead-brand-card .project-thumb-icon { position: absolute; left: 28px; bottom: 28px; z-index: 1; }
 
   /* ── SECTION BASE ── */
   section { padding: clamp(3rem,6vw,5rem) clamp(1.5rem,6vw,7rem); }
@@ -230,7 +236,7 @@
   .filter-btn { padding: 8px 18px; border-radius: 100px; border: 1.5px solid var(--border); background: var(--bg); color: var(--text-muted); font-size: 0.82rem; font-weight: 600; cursor: pointer; transition: var(--transition); font-family: inherit; }
   .filter-btn.active, .filter-btn:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
   .portfolio-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 24px; }
-  .project-card { position: relative; border-radius: 28px; overflow: hidden; background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(246,242,255,0.95)); border: 1px solid rgba(124,58,237,0.12); box-shadow: 0 24px 60px rgba(124,58,237,0.08); transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease; }
+  .project-card { position: relative; display: flex; flex-direction: column; border-radius: 28px; overflow: hidden; background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(246,242,255,0.95)); border: 1px solid rgba(124,58,237,0.12); box-shadow: 0 24px 60px rgba(124,58,237,0.08); transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease; }
   .project-card::before { content: '';
     position: absolute;
     top: -28px;
@@ -250,7 +256,7 @@
     pointer-events: none;
   }
   .project-card:hover { transform: translateY(-10px); box-shadow: 0 32px 80px rgba(124,58,237,0.18); border-color: rgba(124,58,237,0.25); }
-  .project-thumb { position: relative; height: 220px; overflow: hidden; }
+  .project-thumb { position: relative; z-index: 1; height: 220px; overflow: hidden; box-shadow: 0 10px 22px rgba(31, 24, 59, 0.16); }
   .project-thumb-bg { position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: flex-start; padding: 28px; transition: transform 0.35s ease; background-size: cover; background-position: center; }
   .project-thumb-bg::before { content: '';
     position: absolute;
@@ -267,12 +273,14 @@
   .project-card:hover .project-overlay { opacity: 1; }
   .overlay-btn { background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.28); color: #fff; border-radius: 999px; padding: 10px 18px; font-size: 0.8rem; font-weight: 700; cursor: pointer; backdrop-filter: blur(10px); text-decoration: none; transition: transform 0.3s ease, background 0.3s ease; font-family: inherit; }
   .overlay-btn:hover { background: rgba(255,255,255,0.3); transform: translateY(-2px); }
-  .project-body { position: relative; padding: 26px 26px 28px; }
+  .project-body { position: relative; z-index: 1; display: flex; flex: 1; flex-direction: column; padding: 26px 26px 28px; background: var(--bg); border-top: 1px solid rgba(124,58,237,0.12); }
+  .project-cats { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 8px; min-height: 50px; margin-bottom: 10px; }
+  .project-cats .project-cat { margin-bottom: 0; }
   .project-cat { display: inline-flex; align-items: center; justify-content: center; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--accent); background: rgba(124,58,237,0.08); border-radius: 999px; padding: 8px 12px; margin-bottom: 10px; }
   .project-title { font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 1.18rem; color: var(--text); line-height: 1.3; margin-bottom: 12px; }
-  .project-desc { font-size: 0.92rem; color: var(--text-muted); line-height: 1.75; margin-bottom: 16px; }
+  .project-desc { flex: 1; font-size: 0.92rem; color: var(--text-muted); line-height: 1.75; margin-bottom: 16px; }
   .project-tools { display: flex; flex-wrap: wrap; gap: 10px; }
-  .tool-tag { background: rgba(124,58,237,0.08); color: var(--accent); border-radius: 999px; padding: 8px 12px; font-size: 0.75rem; font-weight: 700; }
+  .tool-tag { background: rgba(124,58,237,0.08); color: var(--accent); border-radius: 999px; padding: 8px 12px; font-size: 0.75rem; font-weight: 700; line-height: 1.35; }
 
   /* ── PROJECT CARDS DARK MODE ── */
   [data-theme="dark"] .project-card { background: linear-gradient(180deg, var(--bg), var(--bg2)); border: 1px solid var(--border); }
@@ -628,55 +636,57 @@
     <button class="filter-btn" data-filter="social">Social Campaigns</button>
   </div>
   <div class="portfolio-grid" id="portfolioGrid">
-    <div class="project-card reveal" data-cat="meta">
-      <div class="project-thumb"><div class="project-thumb-bg" style="background-image:linear-gradient(135deg,rgba(124,58,237,0.45),rgba(221,214,254,0.3)),url('https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=900&q=80')"><div class="project-thumb-icon"><svg viewBox="0 0 24 24" width="30" height="30" stroke="#7C3AED" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div></div>
+    <div class="project-card reveal" data-cat="meta branding content">
+      <div class="project-thumb"><div class="project-thumb-bg brand-image-card"><img src="imgi_1_kalvippaathai.jpg" alt="Kalvippaathai brand logo" style="padding-left: 0px;" /><div class="project-thumb-icon"><svg viewBox="0 0 24 24" width="30" height="30" stroke="#7C3AED" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div></div>
         <div class="project-overlay"><a href="#" class="overlay-btn">Live Preview</a><a href="#" class="overlay-btn">Case Study</a></div>
       </div>
-      <div class="project-body"><div class="project-cat">Meta Ads</div><div class="project-title">Kalvippaathai Lead Gen Campaign</div><div class="project-desc">Managed Meta Ads campaigns for an education brand, achieving significant audience reach and optimized lead generation through targeted ad strategies.</div>
+      <div class="project-body"><div class="project-cats"><div class="project-cat">Meta Ads</div><div class="project-cat">Branding</div><div class="project-cat">Content</div></div><div class="project-title">Kalvippaathai Lead Gen Campaign</div><div class="project-desc">Managed Meta Ads campaigns for an education brand, achieving significant audience reach and optimized lead generation through targeted ad strategies.</div>
         <div class="project-tools"><span class="tool-tag">Meta Ads</span><span class="tool-tag">Lead Gen</span><span class="tool-tag">Audience Targeting</span></div>
       </div>
     </div>
     <div class="project-card reveal" data-cat="seo">
       <div class="project-thumb">
-        <div class="project-thumb-bg maxlead-brand-card">
+        <div class="project-thumb-bg maxlead-brand-card" style="padding: 0; box-shadow: 0 4px 4px -2px gray;">
           <img src="logo..png" alt="Max Lead Advertising project brand artwork" />
+          <div class="project-thumb-icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></div>
         </div>
         <div class="project-overlay"><a href="https://www.maxleadadvertising.com/" class="overlay-btn" target="_blank" rel="noopener">Live Preview</a><a href="https://docs.google.com/document/d/1a_qnu5BPrXrygOcoO-Czu4l45jukCtIzndAMc_ys5fE/edit?usp=sharing" class="overlay-btn" target="_blank" rel="noopener">Case Study</a></div>
       </div>
-      <div class="project-body"><div class="project-cat">SEO</div><div class="project-title">Max Lead Advertising</div><div class="project-desc">Completed during my internship at Ka Strategist, this SEO project focused on improving the homepage visibility of Max Lead Advertising. I performed keyword research, created keyword-focused content, and built off-page SEO through backlink acquisition. The website has earned around 200 backlinks for the homepage, strengthening its authority and organic reach.</div>
+      <div class="project-body"><div class="project-cats"><div class="project-cat">SEO</div></div><div class="project-title">Max Lead Advertising</div><div class="project-desc">Completed during my internship at Ka Strategist, this SEO project focused on improving the homepage visibility of Max Lead Advertising. I performed keyword research, created keyword-focused content, and built off-page SEO through backlink acquisition. The website has earned around 200 backlinks for the homepage, strengthening its authority and organic reach.</div>
         <div class="project-tools"><span class="tool-tag">Keyword Research</span><span class="tool-tag">On-Page SEO</span><span class="tool-tag">Backlink Strategy</span></div>
       </div>
     </div>
-    <div class="project-card reveal" data-cat="content">
-      <div class="project-thumb"><div class="project-thumb-bg" style="background-image:linear-gradient(135deg,rgba(202,138,4,0.4),rgba(253,230,138,0.25)),url('https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=900&q=80')"><div class="project-thumb-icon"><svg viewBox="0 0 24 24" width="30" height="30" stroke="#ca8a04" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 1 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></div></div>
-        <div class="project-overlay"><a href="#" class="overlay-btn">Live Preview</a><a href="#" class="overlay-btn">Case Study</a></div>
+    <div class="project-card reveal" data-cat="seo">
+      <div class="project-thumb">
+        <div class="project-thumb-bg brand-image-card" aria-label="Coolmax Scent SEO project artwork"><img src="coolmax_logo.png" alt="Coolmax Scent brand logo"><div class="project-thumb-icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></div></div>
+        <div class="project-overlay"><a href="https://www.coolmaxscent.com/wall-mounted-and-ceiling-aroma-diffusers/" class="overlay-btn" target="_blank" rel="noopener">Live Preview</a><a href="https://docs.google.com/document/d/1kzKPQ1LKBFYBUeP4FLEGd3LLZC7Fo1SfrBdhSZxpclg/edit?usp=sharing" class="overlay-btn" target="_blank" rel="noopener">Case Study</a></div>
       </div>
-      <div class="project-body"><div class="project-cat">Content</div><div class="project-title">Content Strategy & Creation</div><div class="project-desc">Developed engaging content strategies for social platforms, created posts, scripts, and campaign copy that improved audience engagement and brand reach.</div>
-        <div class="project-tools"><span class="tool-tag">Content Writing</span><span class="tool-tag">Canva</span><span class="tool-tag">Strategy</span></div>
-      </div>
-    </div>
-    <div class="project-card reveal" data-cat="social">
-      <div class="project-thumb"><div class="project-thumb-bg" style="background-image:linear-gradient(135deg,rgba(219,39,119,0.4),rgba(251,207,232,0.25)),url('https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=900&q=80')"><div class="project-thumb-icon"><svg viewBox="0 0 24 24" width="30" height="30" stroke="#db2777" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2H7a5 5 0 0 0-5 5v10a5 5 0 0 0 5 5h10a5 5 0 0 0 5-5V7a5 5 0 0 0-5-5z"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></div></div>
-        <div class="project-overlay"><a href="#" class="overlay-btn">Live Preview</a><a href="#" class="overlay-btn">Case Study</a></div>
-      </div>
-      <div class="project-body"><div class="project-cat">Social Campaigns</div><div class="project-title">Social Media Growth Campaign</div><div class="project-desc">Planned and executed social media campaigns across platforms, supporting audience growth, engagement improvement, and brand awareness for clients.</div>
-        <div class="project-tools"><span class="tool-tag">Instagram</span><span class="tool-tag">Facebook</span><span class="tool-tag">Analytics</span></div>
+      <div class="project-body"><div class="project-cats"><div class="project-cat">SEO</div></div><div class="project-title">Coolmax Scent Aroma Diffusers</div><div class="project-desc">Completed during my internship at KA Strategist, this SEO project focused on the product page for Wall-Mounted &amp; Ceiling Aroma Diffusers in UAE. I worked on keyword-focused content and on-page optimization to improve the page's search visibility and relevance.</div>
+        <div class="project-tools"><span class="tool-tag">Wall-Mounted &amp; Ceiling Aroma Diffusers in UAE</span><span class="tool-tag">On-Page SEO</span><span class="tool-tag">Keyword Research</span></div>
       </div>
     </div>
-    <div class="project-card reveal" data-cat="branding">
-      <div class="project-thumb"><div class="project-thumb-bg" style="background-image:linear-gradient(135deg,rgba(124,58,237,0.42),rgba(196,181,253,0.25)),url('https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&w=900&q=80')"><div class="project-thumb-icon"><svg viewBox="0 0 24 24" width="30" height="30" stroke="#7C3AED" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div></div>
+    <div class="project-card reveal" data-cat="branding social content">
+      <div class="project-thumb"><div class="project-thumb-bg brand-image-card"><img src="Minerva_Logo.jpeg" alt="Minerva Industries brand logo"><div class="project-thumb-icon"><svg viewBox="0 0 24 24"><path d="M12 3 4 7v5c0 4.5 3.4 7.7 8 9 4.6-1.3 8-4.5 8-9V7l-8-4Z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg></div></div>
         <div class="project-overlay"><a href="#" class="overlay-btn">Live Preview</a><a href="#" class="overlay-btn">Case Study</a></div>
       </div>
-      <div class="project-body"><div class="project-cat">Branding</div><div class="project-title">Brand Identity & Design</div><div class="project-desc">Assisted in building brand visual identities using Canva — crafting cohesive social templates, brand colours, and digital assets for client businesses.</div>
-        <div class="project-tools"><span class="tool-tag">Canva</span><span class="tool-tag">Brand Design</span><span class="tool-tag">Visual Identity</span></div>
+      <div class="project-body"><div class="project-cats"><div class="project-cat">Branding</div><div class="project-cat">Social Media</div><div class="project-cat">Content</div></div><div class="project-title">Minerva Industries</div><div class="project-desc">Handled the social media pages for Minerva Industries by creating branded posters, campaign creatives, and AI-generated videos that kept the brand presence consistent and engaging.</div>
+        <div class="project-tools"><span class="tool-tag">Brand Posters</span><span class="tool-tag">AI Videos</span><span class="tool-tag">Social Media Management</span></div>
       </div>
     </div>
-    <div class="project-card reveal" data-cat="meta">
-      <div class="project-thumb"><div class="project-thumb-bg" style="background-image:linear-gradient(135deg,rgba(2,132,199,0.42),rgba(186,230,253,0.25)),url('https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=900&q=80')"><div class="project-thumb-icon"><svg viewBox="0 0 24 24" width="30" height="30" stroke="#0284c7" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div></div>
+    <div class="project-card reveal" data-cat="branding social content">
+      <div class="project-thumb"><div class="project-thumb-bg brand-image-card"><img src="rain-root-mockup.svg" alt="Rain &amp; Root brand mockup"><div class="project-thumb-icon"><svg viewBox="0 0 24 24"><path d="M12 21c4.5-4.1 7-7.4 7-11a7 7 0 0 0-14 0c0 3.6 2.5 6.9 7 11Z"/><path d="M12 7v8M9 11c1.7 0 3 1 3 3M15 10c-1.7 0-3 1-3 3"/></svg></div></div>
         <div class="project-overlay"><a href="#" class="overlay-btn">Live Preview</a><a href="#" class="overlay-btn">Case Study</a></div>
       </div>
-      <div class="project-body"><div class="project-cat">Performance Marketing</div><div class="project-title">Campaign Analytics & Reporting</div><div class="project-desc">Tracked and analysed campaign performance using Google Analytics and Meta Ads Manager, providing actionable optimization insights to improve ROAS.</div>
-        <div class="project-tools"><span class="tool-tag">Google Analytics</span><span class="tool-tag">Meta Ads Manager</span><span class="tool-tag">Reporting</span></div>
+      <div class="project-body"><div class="project-cats"><div class="project-cat">Branding</div><div class="project-cat">Social Media</div><div class="project-cat">Content</div></div><div class="project-title">Rain &amp; Root</div><div class="project-desc">Managed the social media presence for Rain &amp; Root with branded posters, visual content, and AI video concepts designed to build a recognizable and consistent brand identity.</div>
+        <div class="project-tools"><span class="tool-tag">Brand Posters</span><span class="tool-tag">AI Videos</span><span class="tool-tag">Social Media Management</span></div>
+      </div>
+    </div>
+    <div class="project-card reveal" data-cat="branding social content">
+      <div class="project-thumb"><div class="project-thumb-bg brand-image-card"><img src="amar-tourism-mockup.svg" alt="Amar Tourism brand mockup"><div class="project-thumb-icon"><svg viewBox="0 0 24 24"><path d="M3 20h18M5 20V9l7-5 7 5v11M9 20v-6h6v6M12 4v-2"/><path d="M15 8h.01M9 8h.01"/></svg></div></div>
+        <div class="project-overlay"><a href="#" class="overlay-btn">Live Preview</a><a href="#" class="overlay-btn">Case Study</a></div>
+      </div>
+      <div class="project-body"><div class="project-cats"><div class="project-cat">Branding</div><div class="project-cat">Social Media</div><div class="project-cat">Content</div></div><div class="project-title">Amar Tourism</div><div class="project-desc">Handled Amar Tourism social media pages through destination-focused branding posters, campaign content, and AI-generated videos created to make travel experiences more memorable online.</div>
+        <div class="project-tools"><span class="tool-tag">Brand Posters</span><span class="tool-tag">AI Videos</span><span class="tool-tag">Social Media Management</span></div>
       </div>
     </div>
   </div>
@@ -1025,7 +1035,8 @@ document.querySelectorAll('.filter-btn').forEach(btn => {
     btn.classList.add('active');
     const filter = btn.dataset.filter;
     document.querySelectorAll('.project-card').forEach(card => {
-      const show = filter === 'all' || card.dataset.cat === filter;
+      const categories = card.dataset.cat.split(/\s+/);
+      const show = filter === 'all' || categories.includes(filter);
       card.style.display = show ? 'block' : 'none';
     });
   });

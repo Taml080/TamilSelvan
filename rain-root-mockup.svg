@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" role="img" aria-labelledby="title desc">
+  <title id="title">Rain &amp; Root brand mockup</title>
+  <desc id="desc">A green botanical branding mockup for Rain &amp; Root.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#183b32"/>
+      <stop offset="1" stop-color="#5b8060"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#10271f" flood-opacity=".32"/>
+    </filter>
+  </defs>
+  <rect width="900" height="520" fill="url(#background)"/>
+  <circle cx="730" cy="80" r="190" fill="#dbe9c9" opacity=".16"/>
+  <circle cx="170" cy="470" r="230" fill="#9dc18b" opacity=".14"/>
+  <path d="M0 405 C190 300 280 500 470 390 S735 275 900 350 V520 H0Z" fill="#0f2d26" opacity=".55"/>
+  <g filter="url(#shadow)">
+    <rect x="174" y="105" width="552" height="300" rx="18" fill="#f5f0df"/>
+    <circle cx="450" cy="196" r="48" fill="#8aaf7f"/>
+    <path d="M450 228 C414 206 411 174 430 151 C449 169 454 189 450 228Z" fill="#234d3e"/>
+    <path d="M450 229 C487 211 495 177 475 148 C454 165 446 190 450 229Z" fill="#38694d"/>
+    <text x="450" y="291" fill="#244438" font-family="Georgia, serif" font-size="45" text-anchor="middle" letter-spacing="3">RAIN &amp; ROOT</text>
+    <text x="450" y="330" fill="#71816a" font-family="Arial, sans-serif" font-size="13" text-anchor="middle" letter-spacing="5">GROW WITH INTENTION</text>
+  </g>
+</svg>

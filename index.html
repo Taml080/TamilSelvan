@@ -393,11 +393,29 @@
     .photo-frame { width: 290px; height: 340px; }
   }
   @media (max-width: 640px) {
+    section { padding: 3.5rem 1rem; }
     .nav-links { display: none; }
     .hamburger { display: flex; }
     .form-row { grid-template-columns: 1fr; }
     .footer-inner { flex-direction: column; align-items: flex-start; }
     .skills-grid { grid-template-columns: repeat(2,1fr); }
+    .portfolio-grid { grid-template-columns: minmax(0,1fr); gap: 18px; }
+    .filter-tabs { gap: 6px; margin-bottom: 1.8rem; }
+    .filter-btn { flex: 1 1 calc(50% - 6px); min-width: 0; padding: 9px 8px; font-size: 0.75rem; }
+    .project-thumb { height: clamp(180px, 56vw, 220px); }
+    .project-thumb-bg { padding: 18px; }
+    .project-thumb-icon { width: 56px; height: 56px; min-width: 56px; border-radius: 16px; }
+    .project-thumb-icon svg { width: 25px; height: 25px; }
+    .project-body { padding: 20px 18px 22px; }
+    .project-cats { min-height: 0; margin-bottom: 12px; }
+    .project-cat { padding: 7px 10px; font-size: 0.66rem; }
+    .project-title { font-size: 1.08rem; }
+    .project-desc { font-size: 0.86rem; line-height: 1.65; }
+    .tool-tag { padding: 7px 10px; font-size: 0.7rem; }
+    .phone-input { grid-template-columns: 1fr; }
+    .photo-frame { width: min(78vw, 290px); height: min(92vw, 340px); }
+    .badge-exp { left: -12px; }
+    .badge-proj { right: -12px; }
   }
 </style>
 </head>

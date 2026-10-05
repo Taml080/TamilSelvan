@@ -1187,6 +1187,10 @@ allNavLinks.forEach(link => {
 document.getElementById("formSubmit").addEventListener("click", async (e) => {
   e.preventDefault();
 
+  if( document.getElementById("phoneNumber").value=="" ||  document.getElementById("phoneNumber").value.length !== 10) {
+    return;
+  }
+
   const formData = {
     name: document.getElementById("name").value,
     email: document.getElementById("email").value,

@@ -414,6 +414,10 @@
     .tool-tag { padding: 7px 10px; font-size: 0.7rem; }
     .phone-input { grid-template-columns: 1fr; }
     .photo-frame { width: min(78vw, 290px); height: min(92vw, 340px); }
+    .timeline::before { left: 19px; }
+    .tl-item { gap: 12px; margin-bottom: 1rem; }
+    .tl-dot { width: 40px; height: 40px; font-size: 1rem; border-width: 2px; }
+    .tl-card { min-width: 0; padding: 16px; border-radius: 14px; }
     .badge-exp { left: -12px; }
     .badge-proj { right: -12px; }
   }
@@ -555,11 +559,11 @@
       </div>
       <div class="photo-float-badge badge-exp">
         <div class="badge-icon"><svg viewBox="0 0 24 24"><path d="M12 15l-3-3 1.5-1.5L12 12l4.5-4.5L18 9l-6 6z"/><circle cx="12" cy="8" r="3"/><path d="M3 17c0-2.2 3.6-4 9-4s9 1.8 9 4"/></svg></div>
-        <div><div style="font-size:1.1rem;font-weight:900;color:var(--accent);font-family:'Outfit',sans-serif">8+</div><div style="font-size:0.7rem;color:var(--text-muted)">Months Exp.</div></div>
+        <div><div style="font-size:1.1rem;font-weight:900;color:var(--accent);font-family:'Outfit',sans-serif">1+</div><div style="font-size:0.7rem;color:var(--text-muted)">Years Exp.</div></div>
       </div>
       <div class="photo-float-badge badge-proj">
         <div class="badge-icon"><svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
-        <div><div style="font-size:1.1rem;font-weight:900;color:var(--accent);font-family:'Outfit',sans-serif">6+</div><div style="font-size:0.7rem;color:var(--text-muted)">Projects Done</div></div>
+        <div><div style="font-size:1.1rem;font-weight:900;color:var(--accent);font-family:'Outfit',sans-serif">10+</div><div style="font-size:0.7rem;color:var(--text-muted)">Projects Done</div></div>
       </div>
     </div>
   </div>
@@ -597,9 +601,9 @@
       <div class="section-label">About Me</div>
       <h2 class="section-title">Crafting Digital Stories That Convert</h2>
       <div class="divider"></div>
-      <p>I'm Tamil Selvan I — a passionate Digital Marketing Executive based in Erode, Tamil Nadu. Currently completing my BCA at Shree Venkateshwara Arts and Science College, I've been building real-world marketing expertise across SEO, paid media, and content strategy.</p>
+      <p>I'm Tamil Selvan I, a Digital Marketing Executive currently working at Bloom IT Solution, a digital marketing company based in Bengaluru. I work with clients across different sectors, helping strengthen their digital presence through practical, audience-focused marketing and Search Engine Optimization.</p>
       <p>My journey spans internships at Virtouspark (Bangalore) and KA Strategist (Coimbatore), plus a hands-on project with Kalvippaathai, where I managed Meta Ads campaigns, created content strategies, and generated qualified leads.</p>
-      <p>Currently, I’m working at Minerva Industries, where I handle end-to-end digital marketing activities such as SEO, SMM, content creation, social media page handling, AI video generation, Meta Ads, and WhatsApp automation.</p>
+      <p>In my current role, I support a diverse portfolio of clients through digital marketing activities including SEO, social media, content creation, campaign coordination, and performance-focused improvements. My earlier experience includes hands-on work with Minerva Industries, internships, and client projects.</p>
       <p>I'm deeply passionate about the intersection of AI creativity, data-driven performance marketing, and brand storytelling — always looking for ways to make campaigns smarter and results stronger.</p>
       <div class="about-tags">
         <span class="about-tag"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg> SEO Strategy</span>
@@ -656,6 +660,14 @@
     <button class="filter-btn" data-filter="social">Social Campaigns</button>
   </div>
   <div class="portfolio-grid" id="portfolioGrid">
+    <div class="project-card reveal" data-cat="branding social content">
+      <div class="project-thumb"><div class="project-thumb-bg brand-image-card"><img src="bloomit.png" alt="Bloom IT Solution logo"><div class="project-thumb-icon"><svg viewBox="0 0 24 24"><path d="M3 20h18M5 20V9l7-5 7 5v11M9 20v-6h6v6"/><path d="M12 4V2"/></svg></div></div>
+        <div class="project-overlay"><span class="overlay-btn" aria-label="Current workplace project">Current Workplace</span></div>
+      </div>
+      <div class="project-body"><div class="project-cats"><div class="project-cat">Digital Marketing</div><div class="project-cat">Client Management</div><div class="project-cat">Bengaluru</div></div><div class="project-title">Bloom IT Solution — Multi-Sector Client Marketing</div><div class="project-desc">As a Digital Marketing Executive at Bloom IT Solution, a digital marketing company based in Bengaluru, I work with clients across different sectors and support their digital marketing needs through coordinated, audience-focused campaigns.</div>
+        <div class="project-tools"><span class="tool-tag">Digital Marketing</span><span class="tool-tag">Multi-Sector Clients</span><span class="tool-tag">Bengaluru</span></div>
+      </div>
+    </div>
     <div class="project-card reveal" data-cat="meta branding content">
       <div class="project-thumb"><div class="project-thumb-bg brand-image-card"><img src="imgi_1_kalvippaathai.jpg" alt="Kalvippaathai brand logo" style="padding-left: 0px;" /><div class="project-thumb-icon"><svg viewBox="0 0 24 24" width="30" height="30" stroke="#7C3AED" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div></div>
         <div class="project-overlay"><a href="#" class="overlay-btn">Live Preview</a><a href="#" class="overlay-btn">Case Study</a></div>
@@ -765,11 +777,24 @@
       </div>
     </div>
     <div class="tl-item reveal">
+      <div class="tl-dot-wrap"><div class="tl-dot"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2M2 12h20"/></svg></div></div>
+      <div class="tl-card">
+        <div class="tl-period">Sep 2026 — Present</div>
+        <div class="tl-role">Digital Marketing Executive</div>
+        <div class="tl-company">Bloom IT Solution — Bengaluru, Karnataka</div>
+        <ul class="tl-points">
+          <li>Work with clients across multiple sectors at a digital marketing company</li>
+          <li>Support client marketing needs through coordinated digital campaigns and ongoing account work</li>
+          <li>Contribute to audience-focused content, social media, and digital visibility activities</li>
+        </ul>
+      </div>
+    </div>
+    <div class="tl-item reveal">
       <div class="tl-dot-wrap"><div class="tl-dot"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M2 12h20"/></svg></div></div>
       <div class="tl-card">
         <div class="tl-period">June 2026 — Sep 2026</div>
         <div class="tl-role">Digital Marketing Executive</div>
-        <div class="tl-company">Minerva Industries — Current Role</div>
+        <div class="tl-company">Minerva Industries</div>
         <ul class="tl-points">
           <li>Worked on SEO activities including keyword research, on-page optimization, and content improvements to support organic visibility</li>
           <li>Handled social media marketing tasks such as content planning, post coordination, audience engagement, and brand communication</li>
@@ -894,7 +919,7 @@
       </div>
       <div class="contact-item">
         <div class="contact-item-icon"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M2 12h20"/></svg></div>
-        <div class="contact-item-text"><h4>Availability</h4><p>Open for full-time & freelance roles</p></div>
+        <div class="contact-item-text"><h4>Current Status</h4><p>Digital Marketing Executive at Bloom IT Solution, Bengaluru</p></div>
       </div>
       <div style="display:flex;gap:10px;padding-top:4px;">
         <a href="https://www.linkedin.com/in/tamil-selvan-108430291/" target="_blank" rel="noopener noreferrer" class="social-icon linkedin-card" title="LinkedIn" aria-label="LinkedIn"><svg class="brand-icon" viewBox="0 0 24 24"><path d="M4.98 3.5A2.5 2.5 0 1 1 5 8a2.5 2.5 0 0 1-.02-4.5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.9-2 3.9-2 4.1 0 4.9 2.7 4.9 6.2V21h-4v-5.4c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9V21H9z"/></svg></a>
